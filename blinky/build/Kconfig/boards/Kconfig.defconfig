@@ -1,2 +1,0 @@
-# Load Zephyr board defconfig descriptions.
-osource "/local/work/zephyrproject/zephyr/boards/arduino/uno_r4/Kconfig.defconfig"

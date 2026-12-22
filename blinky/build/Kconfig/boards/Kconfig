@@ -1,4 +1,0 @@
-# Load Zephyr board Kconfig descriptions.
-osource "/local/work/zephyrproject/zephyr/boards/arduino/uno_r4/Kconfig"
-config BOARD_REVISION_MINIMA
-	def_bool y
