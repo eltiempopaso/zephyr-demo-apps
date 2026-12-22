@@ -1,0 +1,27 @@
+#include <zephyr/dt-bindings/gpio/gpio.h>
+#include <zephyr/dt-bindings/gpio/arduino-header-r3.h>
+#include <zephyr/dt-bindings/input/input-event-codes.h>
+
+/ {
+    chosen {
+        zephyr,console = &uart2;
+        zephyr,shell-uart = &uart2;
+    };
+
+    aliases {
+        demo-led = &led;
+        demo-button = &demo_button;
+    };
+
+    buttons {
+        compatible = "gpio-keys";
+
+        demo_button: button_0 {
+            gpios = <&arduino_header
+                     ARDUINO_HEADER_R3_D2
+                     (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>;
+
+            zephyr,code = <INPUT_KEY_0>;
+        };
+    };
+};
