@@ -1,0 +1,1 @@
+"mcuboot":"/local/work/zephyrproject/bootloader/mcuboot":"/local/work/zephyrproject/bootloader/mcuboot/boot/zephyr/sysbuild"

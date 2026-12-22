@@ -1,0 +1,2 @@
+# Load Sysbuild board Kconfig descriptions.
+osource "/local/work/zephyrproject/zephyr/boards/arduino/uno_r4/Kconfig.sysbuild"

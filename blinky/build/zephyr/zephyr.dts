@@ -1,0 +1,1242 @@
+/dts-v1/;
+
+/* node '/' defined in ../../../local/work/zephyrproject/zephyr/dts/common/skeleton.dtsi:9 */
+/ {
+	#address-cells = < 0x1 >;        /* in ../../../local/work/zephyrproject/zephyr/dts/common/skeleton.dtsi:10 */
+	#size-cells = < 0x1 >;           /* in ../../../local/work/zephyrproject/zephyr/dts/common/skeleton.dtsi:11 */
+	compatible = "renesas,ra4m1",
+	             "renesas,ra";       /* in ../../../local/work/zephyrproject/zephyr/boards/arduino/uno_r4/arduino_uno_r4.dts:16 */
+	model = "Arduino Uno R4 Minima"; /* in ../../../local/work/zephyrproject/zephyr/boards/arduino/uno_r4/arduino_uno_r4_minima.overlay:14 */
+
+	/* node '/chosen' defined in ../../../local/work/zephyrproject/zephyr/dts/common/skeleton.dtsi:13 */
+	chosen {
+		zephyr,console = &uart2;                 /* in ../../../local/work/zephyrproject/zephyr/boards/arduino/uno_r4/arduino_uno_r4.dts:19 */
+		zephyr,shell-uart = &uart2;              /* in ../../../local/work/zephyrproject/zephyr/boards/arduino/uno_r4/arduino_uno_r4.dts:20 */
+		zephyr,sram = &sram0;                    /* in ../../../local/work/zephyrproject/zephyr/boards/arduino/uno_r4/arduino_uno_r4.dts:21 */
+		zephyr,flash = &code_flash;              /* in ../../../local/work/zephyrproject/zephyr/boards/arduino/uno_r4/arduino_uno_r4.dts:22 */
+		zephyr,entropy = &trng;                  /* in ../../../local/work/zephyrproject/zephyr/boards/arduino/uno_r4/arduino_uno_r4.dts:23 */
+		zephyr,code-partition = &code_partition; /* in ../../../local/work/zephyrproject/zephyr/boards/arduino/uno_r4/arduino_uno_r4.dts:24 */
+	};
+
+	/* node '/aliases' defined in ../../../local/work/zephyrproject/zephyr/dts/common/skeleton.dtsi:15 */
+	aliases {
+		led0 = &led;         /* in ../../../local/work/zephyrproject/zephyr/boards/arduino/uno_r4/arduino_uno_r4_minima.overlay:35 */
+		pwm-led0 = &pwm_led; /* in ../../../local/work/zephyrproject/zephyr/boards/arduino/uno_r4/arduino_uno_r4_minima.overlay:36 */
+	};
+
+	/* node '/soc' defined in ../../../local/work/zephyrproject/zephyr/dts/arm/armv7-m.dtsi:6 */
+	soc {
+		#address-cells = < 0x1 >;     /* in ../../../local/work/zephyrproject/zephyr/dts/arm/armv7-m.dtsi:7 */
+		#size-cells = < 0x1 >;        /* in ../../../local/work/zephyrproject/zephyr/dts/arm/armv7-m.dtsi:8 */
+		compatible = "simple-bus";    /* in ../../../local/work/zephyrproject/zephyr/dts/arm/armv7-m.dtsi:9 */
+		interrupt-parent = < &nvic >; /* in ../../../local/work/zephyrproject/zephyr/dts/arm/armv7-m.dtsi:10 */
+		ranges;                       /* in ../../../local/work/zephyrproject/zephyr/dts/arm/armv7-m.dtsi:11 */
+
+		/* node '/soc/interrupt-controller@e000e100' defined in ../../../local/work/zephyrproject/zephyr/dts/arm/armv7-m.dtsi:13 */
+		nvic: interrupt-controller@e000e100 {
+			#address-cells = < 0x1 >;            /* in ../../../local/work/zephyrproject/zephyr/dts/arm/armv7-m.dtsi:14 */
+			compatible = "arm,v7m-nvic";         /* in ../../../local/work/zephyrproject/zephyr/dts/arm/armv7-m.dtsi:15 */
+			reg = < 0xe000e100 0xc00 >;          /* in ../../../local/work/zephyrproject/zephyr/dts/arm/armv7-m.dtsi:16 */
+			interrupt-controller;                /* in ../../../local/work/zephyrproject/zephyr/dts/arm/armv7-m.dtsi:17 */
+			#interrupt-cells = < 0x2 >;          /* in ../../../local/work/zephyrproject/zephyr/dts/arm/armv7-m.dtsi:18 */
+			arm,num-irq-priority-bits = < 0x4 >; /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:552 */
+			phandle = < 0x1 >;                   /* in ../../../local/work/zephyrproject/zephyr/dts/arm/armv7-m.dtsi:10 */
+		};
+
+		/* node '/soc/timer@e000e010' defined in ../../../local/work/zephyrproject/zephyr/dts/arm/armv7-m.dtsi:21 */
+		systick: timer@e000e010 {
+			compatible = "arm,armv7m-systick"; /* in ../../../local/work/zephyrproject/zephyr/dts/arm/armv7-m.dtsi:22 */
+			reg = < 0xe000e010 0x10 >;         /* in ../../../local/work/zephyrproject/zephyr/dts/arm/armv7-m.dtsi:23 */
+		};
+
+		/* node '/soc/elc@40041000' defined in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:34 */
+		elc: elc@40041000 {
+			compatible = "renesas,ra-elc"; /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:35 */
+			reg = < 0x40041000 0x70 >;     /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:36 */
+			#renesas-elc-cells = < 0x2 >;  /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:37 */
+			clocks = < &pclkb 0x2 0xe >;   /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:38 */
+			status = "disabled";           /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:39 */
+		};
+
+		/* node '/soc/fcb@407e0000' defined in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:42 */
+		fcb: fcb@407e0000 {
+			compatible = "renesas,ra-fcb"; /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:43 */
+			reg = < 0x407e0000 0x10000 >;  /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:44 */
+			ranges;                        /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:45 */
+			interrupts = < 0x17 0x1 >;     /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:46 */
+			interrupt-names = "frdyi";     /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:47 */
+			phandle = < 0x19 >;            /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ab3cfm.dtsi:19 */
+		};
+
+		/* node '/soc/gpio@40040000' defined in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:50 */
+		ioport0: gpio@40040000 {
+			compatible = "renesas,ra-gpio-ioport";                                               /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:51 */
+			reg = < 0x40040000 0x20 >;                                                           /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:52 */
+			port = < 0x0 >;                                                                      /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:53 */
+			gpio-controller;                                                                     /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:54 */
+			#gpio-cells = < 0x2 >;                                                               /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:55 */
+			ngpios = < 0x10 >;                                                                   /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:56 */
+			port-irqs = < &port_irq2 &port_irq3 &port_irq6 &port_irq7 &port_irq10 &port_irq15 >; /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:262 */
+			port-irq-names = "port-irq2",
+			                 "port-irq3",
+			                 "port-irq6",
+			                 "port-irq7",
+			                 "port-irq10",
+			                 "port-irq15";                                                       /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:264 */
+			port-irq2-pins = < 0x2 >;                                                            /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:270 */
+			port-irq3-pins = < 0x4 >;                                                            /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:271 */
+			port-irq6-pins = < 0x0 >;                                                            /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:272 */
+			port-irq7-pins = < 0x1 0xf >;                                                        /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:273 */
+			port-irq10-pins = < 0x5 >;                                                           /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:274 */
+			port-irq15-pins = < 0xb >;                                                           /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:275 */
+			status = "okay";                                                                     /* in ../../../local/work/zephyrproject/zephyr/boards/arduino/uno_r4/arduino_uno_r4.dts:42 */
+			phandle = < 0x1e >;                                                                  /* in ../../../local/work/zephyrproject/zephyr/boards/arduino/uno_r4/arduino_uno_r4_minima.overlay:44 */
+		};
+
+		/* node '/soc/gpio@40040020' defined in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:60 */
+		ioport1: gpio@40040020 {
+			compatible = "renesas,ra-gpio-ioport";                                  /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:61 */
+			reg = < 0x40040020 0x20 >;                                              /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:62 */
+			port = < 0x1 >;                                                         /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:63 */
+			gpio-controller;                                                        /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:64 */
+			#gpio-cells = < 0x2 >;                                                  /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:65 */
+			ngpios = < 0x10 >;                                                      /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:66 */
+			port-irqs = < &port_irq0 &port_irq1 &port_irq2 &port_irq3 &port_irq4 >; /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:279 */
+			port-irq-names = "port-irq0",
+			                 "port-irq1",
+			                 "port-irq2",
+			                 "port-irq3",
+			                 "port-irq4";                                           /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:281 */
+			port-irq0-pins = < 0x5 >;                                               /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:286 */
+			port-irq1-pins = < 0x1 0x4 >;                                           /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:287 */
+			port-irq2-pins = < 0x0 >;                                               /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:288 */
+			port-irq3-pins = < 0xa >;                                               /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:289 */
+			port-irq4-pins = < 0xb >;                                               /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:290 */
+			status = "okay";                                                        /* in ../../../local/work/zephyrproject/zephyr/boards/arduino/uno_r4/arduino_uno_r4.dts:46 */
+			phandle = < 0x1f >;                                                     /* in ../../../local/work/zephyrproject/zephyr/boards/arduino/uno_r4/arduino_uno_r4_minima.overlay:44 */
+		};
+
+		/* node '/soc/gpio@40040040' defined in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:70 */
+		ioport2: gpio@40040040 {
+			compatible = "renesas,ra-gpio-ioport";                       /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:71 */
+			reg = < 0x40040040 0x20 >;                                   /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:72 */
+			port = < 0x2 >;                                              /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:73 */
+			gpio-controller;                                             /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:74 */
+			#gpio-cells = < 0x2 >;                                       /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:75 */
+			ngpios = < 0x10 >;                                           /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:76 */
+			status = "disabled";                                         /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:77 */
+			port-irqs = < &port_irq0 &port_irq1 &port_irq2 &port_irq3 >; /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:294 */
+			port-irq-names = "port-irq0",
+			                 "port-irq1",
+			                 "port-irq2",
+			                 "port-irq3";                                /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:296 */
+			port-irq0-pins = < 0x6 >;                                    /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:300 */
+			port-irq1-pins = < 0x5 >;                                    /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:301 */
+			port-irq2-pins = < 0xd >;                                    /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:302 */
+			port-irq3-pins = < 0xc >;                                    /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:303 */
+		};
+
+		/* node '/soc/gpio@40040060' defined in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:80 */
+		ioport3: gpio@40040060 {
+			compatible = "renesas,ra-gpio-ioport";                       /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:81 */
+			reg = < 0x40040060 0x20 >;                                   /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:82 */
+			port = < 0x3 >;                                              /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:83 */
+			gpio-controller;                                             /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:84 */
+			#gpio-cells = < 0x2 >;                                       /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:85 */
+			ngpios = < 0x10 >;                                           /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:86 */
+			port-irqs = < &port_irq5 &port_irq6 &port_irq8 &port_irq9 >; /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:307 */
+			port-irq-names = "port-irq5",
+			                 "port-irq6",
+			                 "port-irq8",
+			                 "port-irq9";                                /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:309 */
+			port-irq5-pins = < 0x2 >;                                    /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:313 */
+			port-irq6-pins = < 0x1 >;                                    /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:314 */
+			port-irq8-pins = < 0x5 >;                                    /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:315 */
+			port-irq9-pins = < 0x4 >;                                    /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:316 */
+			status = "okay";                                             /* in ../../../local/work/zephyrproject/zephyr/boards/arduino/uno_r4/arduino_uno_r4.dts:50 */
+			phandle = < 0x20 >;                                          /* in ../../../local/work/zephyrproject/zephyr/boards/arduino/uno_r4/arduino_uno_r4_minima.overlay:44 */
+		};
+
+		/* node '/soc/gpio@40040080' defined in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:90 */
+		ioport4: gpio@40040080 {
+			compatible = "renesas,ra-gpio-ioport";                                                        /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:91 */
+			reg = < 0x40040080 0x20 >;                                                                    /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:92 */
+			port = < 0x4 >;                                                                               /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:93 */
+			gpio-controller;                                                                              /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:94 */
+			#gpio-cells = < 0x2 >;                                                                        /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:95 */
+			ngpios = < 0x10 >;                                                                            /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:96 */
+			vbatts-pins = < 0x2 0x3 0x4 >;                                                                /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:97 */
+			status = "disabled";                                                                          /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:98 */
+			port-irqs = < &port_irq0 &port_irq4 &port_irq5 &port_irq6 &port_irq7 &port_irq8 &port_irq9 >; /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:320 */
+			port-irq-names = "port-irq0",
+			                 "port-irq4",
+			                 "port-irq5",
+			                 "port-irq6",
+			                 "port-irq7",
+			                 "port-irq8",
+			                 "port-irq9";                                                                 /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:323 */
+			port-irq0-pins = < 0x0 >;                                                                     /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:330 */
+			port-irq4-pins = < 0x2 0xb >;                                                                 /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:331 */
+			port-irq5-pins = < 0x1 0xa >;                                                                 /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:332 */
+			port-irq6-pins = < 0x9 >;                                                                     /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:333 */
+			port-irq7-pins = < 0x8 >;                                                                     /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:334 */
+			port-irq8-pins = < 0xf >;                                                                     /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:335 */
+			port-irq9-pins = < 0xe >;                                                                     /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:336 */
+		};
+
+		/* node '/soc/gpio@40040120' defined in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:111 */
+		ioport9: gpio@40040120 {
+			compatible = "renesas,ra-gpio-ioport"; /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:112 */
+			reg = < 0x40040120 0x20 >;             /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:113 */
+			port = < 0x9 >;                        /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:114 */
+			gpio-controller;                       /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:115 */
+			#gpio-cells = < 0x2 >;                 /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:116 */
+			ngpios = < 0x10 >;                     /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:117 */
+			status = "disabled";                   /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:118 */
+		};
+
+		/* node '/soc/dma@40005000' defined in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:121 */
+		dma0: dma@40005000 {
+			compatible = "renesas,ra-dma"; /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:122 */
+			reg = < 0x40005000 0x100 >,
+			      < 0x40005200 0xa0 >;     /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:123 */
+			reg-names = "channel",
+			            "common";          /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:124 */
+			clocks = < &iclk 0x0 0x16 >;   /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:125 */
+			dma-channels = < 0x4 >;        /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:126 */
+			#dma-cells = < 0x2 >;          /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:127 */
+			status = "disabled";           /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:128 */
+		};
+
+		/* node '/soc/pin-controller@40040800' defined in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:131 */
+		pinctrl: pin-controller@40040800 {
+			compatible = "renesas,ra-pinctrl-pfs"; /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:132 */
+			reg = < 0x40040800 0x3c0 >;            /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:133 */
+			status = "okay";                       /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:134 */
+
+			/* node '/soc/pin-controller@40040800/sci2_default' defined in ../../../local/work/zephyrproject/zephyr/boards/arduino/uno_r4/arduino_uno_r4-pinctrl.dtsi:8 */
+			sci2_default: sci2_default {
+				phandle = < 0x17 >; /* in ../../../local/work/zephyrproject/zephyr/boards/arduino/uno_r4/arduino_uno_r4.dts:30 */
+
+				/* node '/soc/pin-controller@40040800/sci2_default/group1' defined in ../../../local/work/zephyrproject/zephyr/boards/arduino/uno_r4/arduino_uno_r4-pinctrl.dtsi:9 */
+				group1 {
+					psels = < 0x2423 >;        /* in ../../../local/work/zephyrproject/zephyr/boards/arduino/uno_r4/arduino_uno_r4-pinctrl.dtsi:11 */
+					drive-strength = "medium"; /* in ../../../local/work/zephyrproject/zephyr/boards/arduino/uno_r4/arduino_uno_r4-pinctrl.dtsi:12 */
+				};
+
+				/* node '/soc/pin-controller@40040800/sci2_default/group2' defined in ../../../local/work/zephyrproject/zephyr/boards/arduino/uno_r4/arduino_uno_r4-pinctrl.dtsi:15 */
+				group2 {
+					psels = < 0x2413 >; /* in ../../../local/work/zephyrproject/zephyr/boards/arduino/uno_r4/arduino_uno_r4-pinctrl.dtsi:17 */
+				};
+			};
+
+			/* node '/soc/pin-controller@40040800/iic1_default' defined in ../../../local/work/zephyrproject/zephyr/boards/arduino/uno_r4/arduino_uno_r4-pinctrl.dtsi:21 */
+			iic1_default: iic1_default {
+				phandle = < 0x13 >; /* in ../../../local/work/zephyrproject/zephyr/boards/arduino/uno_r4/arduino_uno_r4.dts:82 */
+
+				/* node '/soc/pin-controller@40040800/iic1_default/group1' defined in ../../../local/work/zephyrproject/zephyr/boards/arduino/uno_r4/arduino_uno_r4-pinctrl.dtsi:22 */
+				group1 {
+					psels = < 0x2701 >,
+					        < 0x2711 >;        /* in ../../../local/work/zephyrproject/zephyr/boards/arduino/uno_r4/arduino_uno_r4-pinctrl.dtsi:24 */
+					drive-strength = "medium"; /* in ../../../local/work/zephyrproject/zephyr/boards/arduino/uno_r4/arduino_uno_r4-pinctrl.dtsi:26 */
+				};
+			};
+
+			/* node '/soc/pin-controller@40040800/adc0_default' defined in ../../../local/work/zephyrproject/zephyr/boards/arduino/uno_r4/arduino_uno_r4-pinctrl.dtsi:30 */
+			adc0_default: adc0_default {
+				phandle = < 0x12 >; /* in ../../../local/work/zephyrproject/zephyr/boards/arduino/uno_r4/arduino_uno_r4.dts:55 */
+
+				/* node '/soc/pin-controller@40040800/adc0_default/group1' defined in ../../../local/work/zephyrproject/zephyr/boards/arduino/uno_r4/arduino_uno_r4-pinctrl.dtsi:31 */
+				group1 {
+					psels = < 0x2090 >,
+					        < 0x2000 >,
+					        < 0x2010 >,
+					        < 0x2020 >;    /* in ../../../local/work/zephyrproject/zephyr/boards/arduino/uno_r4/arduino_uno_r4-pinctrl.dtsi:33 */
+					renesas,analog-enable; /* in ../../../local/work/zephyrproject/zephyr/boards/arduino/uno_r4/arduino_uno_r4-pinctrl.dtsi:37 */
+				};
+			};
+
+			/* node '/soc/pin-controller@40040800/pwm7_default' defined in ../../../local/work/zephyrproject/zephyr/boards/arduino/uno_r4/arduino_uno_r4-pinctrl.dtsi:41 */
+			pwm7_default: pwm7_default {
+				phandle = < 0x18 >; /* in ../../../local/work/zephyrproject/zephyr/boards/arduino/uno_r4/arduino_uno_r4.dts:74 */
+
+				/* node '/soc/pin-controller@40040800/pwm7_default/group1' defined in ../../../local/work/zephyrproject/zephyr/boards/arduino/uno_r4/arduino_uno_r4-pinctrl.dtsi:42 */
+				group1 {
+					psels = < 0x2343 >,
+					        < 0x2333 >; /* in ../../../local/work/zephyrproject/zephyr/boards/arduino/uno_r4/arduino_uno_r4-pinctrl.dtsi:44 */
+				};
+			};
+
+			/* node '/soc/pin-controller@40040800/spi1_default' defined in ../../../local/work/zephyrproject/zephyr/boards/arduino/uno_r4/arduino_uno_r4_minima-pinctrl.dtsi:8 */
+			spi1_default: spi1_default {
+				phandle = < 0x11 >; /* in ../../../local/work/zephyrproject/zephyr/boards/arduino/uno_r4/arduino_uno_r4_minima.overlay:98 */
+
+				/* node '/soc/pin-controller@40040800/spi1_default/group1' defined in ../../../local/work/zephyrproject/zephyr/boards/arduino/uno_r4/arduino_uno_r4_minima-pinctrl.dtsi:9 */
+				group1 {
+					psels = < 0x2691 >,
+					        < 0x26a1 >,
+					        < 0x26b1 >,
+					        < 0x26c1 >; /* in ../../../local/work/zephyrproject/zephyr/boards/arduino/uno_r4/arduino_uno_r4_minima-pinctrl.dtsi:11 */
+				};
+			};
+		};
+
+		/* node '/soc/sci0@40070000' defined in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:137 */
+		sci0: sci0@40070000 {
+			compatible = "renesas,ra-sci"; /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:138 */
+			interrupts = < 0x0 0x1 >,
+			             < 0x1 0x1 >,
+			             < 0x2 0x1 >,
+			             < 0x3 0x1 >;      /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:139 */
+			interrupt-names = "rxi",
+			                  "txi",
+			                  "tei",
+			                  "eri";       /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:140 */
+			reg = < 0x40070000 0x20 >;     /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:141 */
+			clocks = < &pclka 0x1 0x1f >;  /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:142 */
+			status = "disabled";           /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:143 */
+
+			/* node '/soc/sci0@40070000/uart' defined in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:145 */
+			uart {
+				compatible = "renesas,ra-sci-uart"; /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:146 */
+				channel = < 0x0 >;                  /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:147 */
+				status = "disabled";                /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:148 */
+			};
+
+			/* node '/soc/sci0@40070000/i2c' defined in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:151 */
+			i2c {
+				compatible = "renesas,ra-i2c-sci"; /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:152 */
+				#address-cells = < 0x1 >;          /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:153 */
+				#size-cells = < 0x0 >;             /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:154 */
+				channel = < 0x0 >;                 /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:155 */
+				status = "disabled";               /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:156 */
+			};
+
+			/* node '/soc/sci0@40070000/spi' defined in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:159 */
+			spi {
+				compatible = "renesas,ra-spi-sci"; /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:160 */
+				#address-cells = < 0x1 >;          /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:161 */
+				#size-cells = < 0x0 >;             /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:162 */
+				channel = < 0x0 >;                 /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:163 */
+				overrun-character = < 0x0 >;       /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:164 */
+				status = "disabled";               /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:165 */
+			};
+		};
+
+		/* node '/soc/sci1@40070020' defined in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:169 */
+		sci1: sci1@40070020 {
+			compatible = "renesas,ra-sci"; /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:170 */
+			interrupts = < 0x4 0x1 >,
+			             < 0x5 0x1 >,
+			             < 0x6 0x1 >,
+			             < 0x7 0x1 >;      /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:171 */
+			interrupt-names = "rxi",
+			                  "txi",
+			                  "tei",
+			                  "eri";       /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:172 */
+			reg = < 0x40070020 0x20 >;     /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:173 */
+			clocks = < &pclka 0x1 0x1e >;  /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:174 */
+			status = "disabled";           /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:175 */
+
+			/* node '/soc/sci1@40070020/uart' defined in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:177 */
+			uart {
+				compatible = "renesas,ra-sci-uart"; /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:178 */
+				channel = < 0x1 >;                  /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:179 */
+				status = "disabled";                /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:180 */
+			};
+
+			/* node '/soc/sci1@40070020/i2c' defined in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:183 */
+			i2c {
+				compatible = "renesas,ra-i2c-sci"; /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:184 */
+				#address-cells = < 0x1 >;          /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:185 */
+				#size-cells = < 0x0 >;             /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:186 */
+				channel = < 0x1 >;                 /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:187 */
+				status = "disabled";               /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:188 */
+			};
+
+			/* node '/soc/sci1@40070020/spi' defined in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:191 */
+			spi {
+				compatible = "renesas,ra-spi-sci"; /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:192 */
+				#address-cells = < 0x1 >;          /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:193 */
+				#size-cells = < 0x0 >;             /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:194 */
+				channel = < 0x1 >;                 /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:195 */
+				overrun-character = < 0x0 >;       /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:196 */
+				status = "disabled";               /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:197 */
+			};
+		};
+
+		/* node '/soc/sci9@40070120' defined in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:201 */
+		sci9: sci9@40070120 {
+			compatible = "renesas,ra-sci"; /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:202 */
+			reg = < 0x40070120 0x20 >;     /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:203 */
+			clocks = < &pclka 0x1 0x16 >;  /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:204 */
+			status = "disabled";           /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:205 */
+
+			/* node '/soc/sci9@40070120/uart' defined in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:207 */
+			uart {
+				compatible = "renesas,ra-sci-uart"; /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:208 */
+				channel = < 0x9 >;                  /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:209 */
+				status = "disabled";                /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:210 */
+			};
+
+			/* node '/soc/sci9@40070120/i2c' defined in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:213 */
+			i2c {
+				compatible = "renesas,ra-i2c-sci"; /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:214 */
+				#address-cells = < 0x1 >;          /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:215 */
+				#size-cells = < 0x0 >;             /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:216 */
+				channel = < 0x9 >;                 /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:217 */
+				status = "disabled";               /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:218 */
+			};
+
+			/* node '/soc/sci9@40070120/spi' defined in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:221 */
+			spi {
+				compatible = "renesas,ra-spi-sci"; /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:222 */
+				#address-cells = < 0x1 >;          /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:223 */
+				#size-cells = < 0x0 >;             /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:224 */
+				channel = < 0x9 >;                 /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:225 */
+				overrun-character = < 0x0 >;       /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:226 */
+				status = "disabled";               /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:227 */
+			};
+		};
+
+		/* node '/soc/spi@40072000' defined in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:231 */
+		spi0: spi@40072000 {
+			compatible = "renesas,ra-spi"; /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:232 */
+			#address-cells = < 0x1 >;      /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:233 */
+			#size-cells = < 0x0 >;         /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:234 */
+			channel = < 0x0 >;             /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:235 */
+			reg = < 0x40072000 0x100 >;    /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:236 */
+			status = "disabled";           /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:237 */
+		};
+
+		/* node '/soc/spi@40072100' defined in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:240 */
+		spi1: arduino_spi: spi@40072100 {
+			compatible = "renesas,ra-spi"; /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:241 */
+			#address-cells = < 0x1 >;      /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:242 */
+			#size-cells = < 0x0 >;         /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:243 */
+			channel = < 0x1 >;             /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:244 */
+			reg = < 0x40072100 0x100 >;    /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:247 */
+			pinctrl-0 = < &spi1_default >; /* in ../../../local/work/zephyrproject/zephyr/boards/arduino/uno_r4/arduino_uno_r4_minima.overlay:98 */
+			pinctrl-names = "default";     /* in ../../../local/work/zephyrproject/zephyr/boards/arduino/uno_r4/arduino_uno_r4_minima.overlay:99 */
+			interrupts = < 0x1c 0x1 >,
+			             < 0x1d 0x1 >,
+			             < 0x1e 0x1 >,
+			             < 0x1f 0x1 >;     /* in ../../../local/work/zephyrproject/zephyr/boards/arduino/uno_r4/arduino_uno_r4_minima.overlay:100 */
+			interrupt-names = "rxi",
+			                  "txi",
+			                  "tei",
+			                  "eri";       /* in ../../../local/work/zephyrproject/zephyr/boards/arduino/uno_r4/arduino_uno_r4_minima.overlay:101 */
+			status = "okay";               /* in ../../../local/work/zephyrproject/zephyr/boards/arduino/uno_r4/arduino_uno_r4_minima.overlay:102 */
+		};
+
+		/* node '/soc/agt@40084000' defined in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:251 */
+		agt0: agt@40084000 {
+			compatible = "renesas,ra-agt";           /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:252 */
+			channel = < 0x0 >;                       /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:253 */
+			reg = < 0x40084000 0x100 >;              /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:254 */
+			renesas,count-source = "AGT_CLOCK_LOCO"; /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:255 */
+			renesas,prescaler = < 0x0 >;             /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:256 */
+			renesas,resolution = < 0x10 >;           /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:257 */
+			status = "disabled";                     /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:258 */
+
+			/* node '/soc/agt@40084000/counter' defined in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:260 */
+			counter {
+				compatible = "renesas,ra-agt-counter"; /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:261 */
+				status = "disabled";                   /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:262 */
+			};
+		};
+
+		/* node '/soc/agt@40084100' defined in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:266 */
+		agt1: agt@40084100 {
+			compatible = "renesas,ra-agt";           /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:267 */
+			channel = < 0x1 >;                       /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:268 */
+			reg = < 0x40084100 0x100 >;              /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:269 */
+			renesas,count-source = "AGT_CLOCK_LOCO"; /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:270 */
+			renesas,prescaler = < 0x0 >;             /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:271 */
+			renesas,resolution = < 0x10 >;           /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:272 */
+			status = "disabled";                     /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:273 */
+
+			/* node '/soc/agt@40084100/counter' defined in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:275 */
+			counter {
+				compatible = "renesas,ra-agt-counter"; /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:276 */
+				status = "disabled";                   /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:277 */
+			};
+		};
+
+		/* node '/soc/adc@4005c000' defined in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:281 */
+		adc0: adc@4005c000 {
+			compatible = "renesas,ra-adc12";        /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:282 */
+			interrupt-names = "scanend";            /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:283 */
+			unit = < 0x0 >;                         /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:284 */
+			reg = < 0x4005c000 0x100 >;             /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:285 */
+			#io-channel-cells = < 0x1 >;            /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:286 */
+			vref-mv = < 0xce4 >;                    /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:287 */
+			interrupts = < 0x14 0x1 >;              /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:81 */
+			channel-available-mask = < 0x3ff7fff >; /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:82 */
+			status = "okay";                        /* in ../../../local/work/zephyrproject/zephyr/boards/arduino/uno_r4/arduino_uno_r4.dts:54 */
+			pinctrl-0 = < &adc0_default >;          /* in ../../../local/work/zephyrproject/zephyr/boards/arduino/uno_r4/arduino_uno_r4.dts:55 */
+			pinctrl-names = "default";              /* in ../../../local/work/zephyrproject/zephyr/boards/arduino/uno_r4/arduino_uno_r4.dts:56 */
+			phandle = < 0x21 >;                     /* in ../../../local/work/zephyrproject/zephyr/boards/arduino/uno_r4/arduino_uno_r4_minima.overlay:71 */
+		};
+
+		/* node '/soc/dac_global@4005e000' defined in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:291 */
+		dac_global: dac_global@4005e000 {
+			compatible = "renesas,ra-dac-global"; /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:292 */
+			reg = < 0x4005e000 0x10c4 >;          /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:293 */
+			#address-cells = < 0x1 >;             /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:294 */
+			#size-cells = < 0x0 >;                /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:295 */
+			status = "okay";                      /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:296 */
+			has-davrefcr;                         /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:358 */
+
+			/* node '/soc/dac_global@4005e000/dac@0' defined in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:298 */
+			dac0: dac@0 {
+				compatible = "renesas,ra-dac"; /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:299 */
+				#io-channel-cells = < 0x1 >;   /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:300 */
+				reg = < 0x0 >;                 /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:301 */
+				status = "disabled";           /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:302 */
+			};
+		};
+
+		/* node '/soc/crc@40074000' defined in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:306 */
+		crc: crc@40074000 {
+			compatible = "renesas,ra-crc"; /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:307 */
+			reg = < 0x40074000 0x1000 >;   /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:308 */
+			clocks = < &pclka 0x2 0x1 >;   /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:309 */
+			status = "disabled";           /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:310 */
+		};
+
+		/* node '/soc/iic0@40053000' defined in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:313 */
+		iic0: iic0@40053000 {
+			compatible = "renesas,ra-iic";       /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:314 */
+			channel = < 0x0 >;                   /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:315 */
+			reg = < 0x40053000 0x100 >;          /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:316 */
+			clocks = < &pclkb 0x1 0x9 >;         /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:317 */
+			max-bitrate-supported = < 0x61a80 >; /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:318 */
+			status = "disabled";                 /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:319 */
+		};
+
+		/* node '/soc/iic1@40053100' defined in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:322 */
+		iic1: arduino_i2c: iic1@40053100 {
+			compatible = "renesas,ra-iic";       /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:323 */
+			channel = < 0x1 >;                   /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:324 */
+			reg = < 0x40053100 0x100 >;          /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:325 */
+			clocks = < &pclkb 0x1 0x8 >;         /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:326 */
+			max-bitrate-supported = < 0x61a80 >; /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:327 */
+			pinctrl-0 = < &iic1_default >;       /* in ../../../local/work/zephyrproject/zephyr/boards/arduino/uno_r4/arduino_uno_r4.dts:82 */
+			pinctrl-names = "default";           /* in ../../../local/work/zephyrproject/zephyr/boards/arduino/uno_r4/arduino_uno_r4.dts:83 */
+			#address-cells = < 0x1 >;            /* in ../../../local/work/zephyrproject/zephyr/boards/arduino/uno_r4/arduino_uno_r4.dts:84 */
+			#size-cells = < 0x0 >;               /* in ../../../local/work/zephyrproject/zephyr/boards/arduino/uno_r4/arduino_uno_r4.dts:85 */
+			clock-frequency = < 0x61a80 >;       /* in ../../../local/work/zephyrproject/zephyr/boards/arduino/uno_r4/arduino_uno_r4.dts:86 */
+			interrupts = < 0xa 0x1 >,
+			             < 0xb 0x1 >,
+			             < 0xc 0x1 >,
+			             < 0xd 0x1 >;            /* in ../../../local/work/zephyrproject/zephyr/boards/arduino/uno_r4/arduino_uno_r4.dts:87 */
+			interrupt-names = "rxi",
+			                  "txi",
+			                  "tei",
+			                  "eri";             /* in ../../../local/work/zephyrproject/zephyr/boards/arduino/uno_r4/arduino_uno_r4.dts:88 */
+			status = "okay";                     /* in ../../../local/work/zephyrproject/zephyr/boards/arduino/uno_r4/arduino_uno_r4.dts:89 */
+		};
+
+		/* node '/soc/usbfs@40090000' defined in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:331 */
+		usbfs: usbfs@40090000 {
+			compatible = "renesas,ra-usbfs"; /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:332 */
+			reg = < 0x40090000 0x2000 >;     /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:333 */
+			num-bidir-endpoints = < 0xa >;   /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:334 */
+			interrupts = < 0xc 0x1 >,
+			             < 0xd 0x1 >;        /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:335 */
+			interrupt-names = "usbfs-i",
+			                  "usbfs-r";     /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:336 */
+			phys = < &usbfs_phy >;           /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:337 */
+			phys-clock = < &uclk >;          /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:338 */
+			status = "disabled";             /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:339 */
+
+			/* node '/soc/usbfs@40090000/udc' defined in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:341 */
+			udc {
+				compatible = "renesas,ra-udc"; /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:342 */
+				status = "disabled";           /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:343 */
+			};
+		};
+
+		/* node '/soc/external-interrupt@40006000' defined in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:347 */
+		port_irq0: external-interrupt@40006000 {
+			compatible = "renesas,ra-external-interrupt"; /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:348 */
+			reg = < 0x40006000 0x1 >;                     /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:349 */
+			channel = < 0x0 >;                            /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:350 */
+			renesas,sample-clock-div = < 0x40 >;          /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:351 */
+			#port-irq-cells = < 0x0 >;                    /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:352 */
+			interrupts = < 0x1b 0xc >;                    /* in ../../../local/work/zephyrproject/zephyr/boards/arduino/uno_r4/arduino_uno_r4.dts:60 */
+			status = "okay";                              /* in ../../../local/work/zephyrproject/zephyr/boards/arduino/uno_r4/arduino_uno_r4.dts:61 */
+			phandle = < 0x9 >;                            /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:279 */
+		};
+
+		/* node '/soc/external-interrupt@40006001' defined in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:356 */
+		port_irq1: external-interrupt@40006001 {
+			compatible = "renesas,ra-external-interrupt"; /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:357 */
+			reg = < 0x40006001 0x1 >;                     /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:358 */
+			channel = < 0x1 >;                            /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:359 */
+			renesas,sample-clock-div = < 0x40 >;          /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:360 */
+			#port-irq-cells = < 0x0 >;                    /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:361 */
+			interrupts = < 0x1c 0xc >;                    /* in ../../../local/work/zephyrproject/zephyr/boards/arduino/uno_r4/arduino_uno_r4.dts:65 */
+			status = "okay";                              /* in ../../../local/work/zephyrproject/zephyr/boards/arduino/uno_r4/arduino_uno_r4.dts:66 */
+			phandle = < 0xa >;                            /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:279 */
+		};
+
+		/* node '/soc/external-interrupt@40006002' defined in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:365 */
+		port_irq2: external-interrupt@40006002 {
+			compatible = "renesas,ra-external-interrupt"; /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:366 */
+			reg = < 0x40006002 0x1 >;                     /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:367 */
+			channel = < 0x2 >;                            /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:368 */
+			renesas,sample-clock-div = < 0x40 >;          /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:369 */
+			#port-irq-cells = < 0x0 >;                    /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:370 */
+			status = "disabled";                          /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:371 */
+			phandle = < 0x3 >;                            /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:262 */
+		};
+
+		/* node '/soc/external-interrupt@40006003' defined in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:374 */
+		port_irq3: external-interrupt@40006003 {
+			compatible = "renesas,ra-external-interrupt"; /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:375 */
+			reg = < 0x40006003 0x1 >;                     /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:376 */
+			channel = < 0x3 >;                            /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:377 */
+			renesas,sample-clock-div = < 0x40 >;          /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:378 */
+			#port-irq-cells = < 0x0 >;                    /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:379 */
+			status = "disabled";                          /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:380 */
+			phandle = < 0x4 >;                            /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:262 */
+		};
+
+		/* node '/soc/external-interrupt@40006004' defined in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:383 */
+		port_irq4: external-interrupt@40006004 {
+			compatible = "renesas,ra-external-interrupt"; /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:384 */
+			reg = < 0x40006004 0x1 >;                     /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:385 */
+			channel = < 0x4 >;                            /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:386 */
+			renesas,sample-clock-div = < 0x40 >;          /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:387 */
+			#port-irq-cells = < 0x0 >;                    /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:388 */
+			status = "disabled";                          /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:389 */
+			phandle = < 0xb >;                            /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:279 */
+		};
+
+		/* node '/soc/external-interrupt@40006006' defined in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:392 */
+		port_irq6: external-interrupt@40006006 {
+			compatible = "renesas,ra-external-interrupt"; /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:393 */
+			reg = < 0x40006006 0x1 >;                     /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:394 */
+			channel = < 0x6 >;                            /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:395 */
+			renesas,sample-clock-div = < 0x40 >;          /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:396 */
+			#port-irq-cells = < 0x0 >;                    /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:397 */
+			status = "disabled";                          /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:398 */
+			phandle = < 0x5 >;                            /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:262 */
+		};
+
+		/* node '/soc/external-interrupt@40006007' defined in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:401 */
+		port_irq7: external-interrupt@40006007 {
+			compatible = "renesas,ra-external-interrupt"; /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:402 */
+			reg = < 0x40006007 0x1 >;                     /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:403 */
+			channel = < 0x7 >;                            /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:404 */
+			renesas,sample-clock-div = < 0x40 >;          /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:405 */
+			#port-irq-cells = < 0x0 >;                    /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:406 */
+			status = "disabled";                          /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:407 */
+			phandle = < 0x6 >;                            /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:262 */
+		};
+
+		/* node '/soc/external-interrupt@40006009' defined in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:410 */
+		port_irq9: external-interrupt@40006009 {
+			compatible = "renesas,ra-external-interrupt"; /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:411 */
+			reg = < 0x40006009 0x1 >;                     /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:412 */
+			channel = < 0x9 >;                            /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:413 */
+			renesas,sample-clock-div = < 0x40 >;          /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:414 */
+			#port-irq-cells = < 0x0 >;                    /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:415 */
+			status = "disabled";                          /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:416 */
+			phandle = < 0xe >;                            /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:307 */
+		};
+
+		/* node '/soc/external-interrupt@4000600b' defined in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:419 */
+		port_irq11: external-interrupt@4000600b {
+			compatible = "renesas,ra-external-interrupt"; /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:420 */
+			reg = < 0x4000600b 0x1 >;                     /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:421 */
+			channel = < 0xb >;                            /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:422 */
+			renesas,sample-clock-div = < 0x40 >;          /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:423 */
+			#port-irq-cells = < 0x0 >;                    /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:424 */
+			status = "disabled";                          /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:425 */
+		};
+
+		/* node '/soc/external-interrupt@4000600e' defined in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:428 */
+		port_irq14: external-interrupt@4000600e {
+			compatible = "renesas,ra-external-interrupt"; /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:429 */
+			reg = < 0x4000600e 0x1 >;                     /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:430 */
+			channel = < 0xe >;                            /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:431 */
+			renesas,sample-clock-div = < 0x40 >;          /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:432 */
+			#port-irq-cells = < 0x0 >;                    /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:433 */
+			status = "disabled";                          /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:434 */
+		};
+
+		/* node '/soc/external-interrupt@4000600f' defined in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:437 */
+		port_irq15: external-interrupt@4000600f {
+			compatible = "renesas,ra-external-interrupt"; /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:438 */
+			reg = < 0x4000600f 0x1 >;                     /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:439 */
+			channel = < 0xf >;                            /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:440 */
+			renesas,sample-clock-div = < 0x40 >;          /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:441 */
+			#port-irq-cells = < 0x0 >;                    /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:442 */
+			status = "disabled";                          /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:443 */
+			phandle = < 0x8 >;                            /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:262 */
+		};
+
+		/* node '/soc/pwm0@40078000' defined in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:446 */
+		pwm0: pwm0@40078000 {
+			compatible = "renesas,ra-pwm"; /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:447 */
+			divider = < 0x0 >;             /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:448 */
+			channel = < 0x0 >;             /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:449 */
+			clocks = < &pclkd 0x3 0x5 >;   /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:450 */
+			reg = < 0x40078000 0x100 >;    /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:451 */
+			#pwm-cells = < 0x3 >;          /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:452 */
+			status = "disabled";           /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:453 */
+			phandle = < 0x24 >;            /* in ../../../local/work/zephyrproject/zephyr/boards/arduino/uno_r4/arduino_uno_r4_minima.overlay:82 */
+		};
+
+		/* node '/soc/pwm1@40078100' defined in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:456 */
+		pwm1: pwm1@40078100 {
+			compatible = "renesas,ra-pwm"; /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:457 */
+			divider = < 0x0 >;             /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:458 */
+			channel = < 0x1 >;             /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:459 */
+			clocks = < &pclkd 0x3 0x5 >;   /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:460 */
+			reg = < 0x40078100 0x100 >;    /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:461 */
+			#pwm-cells = < 0x3 >;          /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:462 */
+			status = "disabled";           /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:463 */
+			phandle = < 0x22 >;            /* in ../../../local/work/zephyrproject/zephyr/boards/arduino/uno_r4/arduino_uno_r4_minima.overlay:82 */
+		};
+
+		/* node '/soc/pwm2@40078200' defined in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:466 */
+		pwm2: pwm2@40078200 {
+			compatible = "renesas,ra-pwm"; /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:467 */
+			divider = < 0x0 >;             /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:468 */
+			channel = < 0x2 >;             /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:469 */
+			reg = < 0x40078200 0x100 >;    /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:470 */
+			#pwm-cells = < 0x3 >;          /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:471 */
+			status = "disabled";           /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:472 */
+			clocks = < &pclkd 0x3 0x6 >;   /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:350 */
+			phandle = < 0x23 >;            /* in ../../../local/work/zephyrproject/zephyr/boards/arduino/uno_r4/arduino_uno_r4_minima.overlay:82 */
+		};
+
+		/* node '/soc/pwm3@40078300' defined in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:475 */
+		pwm3: pwm3@40078300 {
+			compatible = "renesas,ra-pwm"; /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:476 */
+			divider = < 0x0 >;             /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:477 */
+			channel = < 0x3 >;             /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:478 */
+			reg = < 0x40078300 0x100 >;    /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:479 */
+			#pwm-cells = < 0x3 >;          /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:480 */
+			status = "disabled";           /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:481 */
+			clocks = < &pclkd 0x3 0x6 >;   /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:354 */
+			phandle = < 0x26 >;            /* in ../../../local/work/zephyrproject/zephyr/boards/arduino/uno_r4/arduino_uno_r4_minima.overlay:82 */
+		};
+
+		/* node '/soc/pwm4@40078400' defined in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:484 */
+		pwm4: pwm4@40078400 {
+			compatible = "renesas,ra-pwm"; /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:485 */
+			divider = < 0x0 >;             /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:486 */
+			channel = < 0x4 >;             /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:487 */
+			clocks = < &pclkd 0x3 0x6 >;   /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:488 */
+			reg = < 0x40078400 0x100 >;    /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:489 */
+			#pwm-cells = < 0x3 >;          /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:490 */
+			status = "disabled";           /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:491 */
+		};
+
+		/* node '/soc/pwm5@40078500' defined in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:494 */
+		pwm5: pwm5@40078500 {
+			compatible = "renesas,ra-pwm"; /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:495 */
+			divider = < 0x0 >;             /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:496 */
+			channel = < 0x5 >;             /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:497 */
+			clocks = < &pclkd 0x3 0x6 >;   /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:498 */
+			reg = < 0x40078500 0x100 >;    /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:499 */
+			#pwm-cells = < 0x3 >;          /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:500 */
+			status = "disabled";           /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:501 */
+		};
+
+		/* node '/soc/wdt@40044200' defined in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:504 */
+		wdt: wdt@40044200 {
+			compatible = "renesas,ra-wdt"; /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:505 */
+			reg = < 0x40044200 0x200 >;    /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:506 */
+			clocks = < &pclkb 0x0 0x0 >;   /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:507 */
+			status = "disabled";           /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:508 */
+		};
+
+		/* node '/soc/ctsua@40081000' defined in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:511 */
+		ctsu: ctsua@40081000 {
+			compatible = "renesas,ra-ctsu"; /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:512 */
+			reg = < 0x40081000 0x24 >;      /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:513 */
+			clocks = < &pclkb 0x2 0x3 >;    /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:514 */
+			variant = "ctsua";              /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:515 */
+			status = "disabled";            /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:516 */
+		};
+
+		/* node '/soc/option-setting-ofs0@400' defined in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:519 */
+		option_setting_ofs0: option-setting-ofs0@400 {
+			compatible = "renesas,ofs-memory"; /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:520 */
+			reg = < 0x400 0x4 >;               /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:521 */
+			status = "okay";                   /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:522 */
+		};
+
+		/* node '/soc/option-setting-ofs1@404' defined in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:525 */
+		option_setting_ofs1: option-setting-ofs1@404 {
+			compatible = "renesas,ofs-memory"; /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:526 */
+			reg = < 0x404 0x4 >;               /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:527 */
+			status = "okay";                   /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:528 */
+		};
+
+		/* node '/soc/option-setting-secmpu@408' defined in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:531 */
+		option_setting_secmpu: option-setting-secmpu@408 {
+			compatible = "renesas,ofs-memory"; /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:532 */
+			reg = < 0x408 0x34 >;              /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:533 */
+			status = "okay";                   /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:534 */
+		};
+
+		/* node '/soc/option-setting-osis@1010018' defined in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:537 */
+		option_setting_osis: option-setting-osis@1010018 {
+			compatible = "zephyr,memory-region";      /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:538 */
+			zephyr,memory-region = "OFS_OSIS_MEMORY"; /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:539 */
+			reg = < 0x1010018 0x1c >;                 /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:540 */
+			status = "okay";                          /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:541 */
+		};
+
+		/* node '/soc/memory@20000000' defined in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:13 */
+		sram0: memory@20000000 {
+			compatible = "mmio-sram";    /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:14 */
+			reg = < 0x20000000 0x8000 >; /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:15 */
+		};
+
+		/* node '/soc/sci2@40070040' defined in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:48 */
+		sci2: sci2@40070040 {
+			compatible = "renesas,ra-sci"; /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:49 */
+			reg = < 0x40070040 0x20 >;     /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:50 */
+			clocks = < &pclka 0x1 0x1d >;  /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:53 */
+			status = "okay";               /* in ../../../local/work/zephyrproject/zephyr/boards/arduino/uno_r4/arduino_uno_r4.dts:29 */
+			pinctrl-0 = < &sci2_default >; /* in ../../../local/work/zephyrproject/zephyr/boards/arduino/uno_r4/arduino_uno_r4.dts:30 */
+			pinctrl-names = "default";     /* in ../../../local/work/zephyrproject/zephyr/boards/arduino/uno_r4/arduino_uno_r4.dts:31 */
+			interrupts = < 0x0 0x1 >,
+			             < 0x1 0x1 >,
+			             < 0x2 0x1 >,
+			             < 0x3 0x1 >;      /* in ../../../local/work/zephyrproject/zephyr/boards/arduino/uno_r4/arduino_uno_r4.dts:32 */
+			interrupt-names = "rxi",
+			                  "txi",
+			                  "tei",
+			                  "eri";       /* in ../../../local/work/zephyrproject/zephyr/boards/arduino/uno_r4/arduino_uno_r4.dts:33 */
+
+			/* node '/soc/sci2@40070040/uart' defined in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:56 */
+			uart2: arduino_serial: uart {
+				compatible = "renesas,ra-sci-uart"; /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:57 */
+				channel = < 0x2 >;                  /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:58 */
+				current-speed = < 0x1c200 >;        /* in ../../../local/work/zephyrproject/zephyr/boards/arduino/uno_r4/arduino_uno_r4.dts:36 */
+				status = "okay";                    /* in ../../../local/work/zephyrproject/zephyr/boards/arduino/uno_r4/arduino_uno_r4.dts:37 */
+			};
+
+			/* node '/soc/sci2@40070040/i2c' defined in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:62 */
+			i2c {
+				compatible = "renesas,ra-i2c-sci"; /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:63 */
+				#address-cells = < 0x1 >;          /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:64 */
+				#size-cells = < 0x0 >;             /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:65 */
+				channel = < 0x2 >;                 /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:66 */
+				status = "disabled";               /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:67 */
+			};
+
+			/* node '/soc/sci2@40070040/spi' defined in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:70 */
+			spi {
+				compatible = "renesas,ra-spi-sci"; /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:71 */
+				#address-cells = < 0x1 >;          /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:72 */
+				#size-cells = < 0x0 >;             /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:73 */
+				channel = < 0x2 >;                 /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:74 */
+				overrun-character = < 0x0 >;       /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:75 */
+				status = "disabled";               /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:76 */
+			};
+		};
+
+		/* node '/soc/external-interrupt@40006005' defined in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:85 */
+		port_irq5: external-interrupt@40006005 {
+			compatible = "renesas,ra-external-interrupt"; /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:86 */
+			reg = < 0x40006005 0x1 >;                     /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:87 */
+			channel = < 0x5 >;                            /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:88 */
+			renesas,sample-clock-div = < 0x40 >;          /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:89 */
+			#port-irq-cells = < 0x0 >;                    /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:90 */
+			status = "disabled";                          /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:91 */
+			phandle = < 0xc >;                            /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:307 */
+		};
+
+		/* node '/soc/external-interrupt@40006008' defined in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:94 */
+		port_irq8: external-interrupt@40006008 {
+			compatible = "renesas,ra-external-interrupt"; /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:95 */
+			reg = < 0x40006008 0x1 >;                     /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:96 */
+			channel = < 0x8 >;                            /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:97 */
+			renesas,sample-clock-div = < 0x40 >;          /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:98 */
+			#port-irq-cells = < 0x0 >;                    /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:99 */
+			status = "disabled";                          /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:100 */
+			phandle = < 0xd >;                            /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:307 */
+		};
+
+		/* node '/soc/external-interrupt@4000600a' defined in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:103 */
+		port_irq10: external-interrupt@4000600a {
+			compatible = "renesas,ra-external-interrupt"; /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:104 */
+			reg = < 0x4000600a 0x1 >;                     /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:105 */
+			channel = < 0xa >;                            /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:106 */
+			renesas,sample-clock-div = < 0x40 >;          /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:107 */
+			#port-irq-cells = < 0x0 >;                    /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:108 */
+			status = "disabled";                          /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:109 */
+			phandle = < 0x7 >;                            /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:262 */
+		};
+
+		/* node '/soc/external-interrupt@4000600c' defined in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:112 */
+		port_irq12: external-interrupt@4000600c {
+			compatible = "renesas,ra-external-interrupt"; /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:113 */
+			reg = < 0x4000600c 0x1 >;                     /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:114 */
+			channel = < 0xc >;                            /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:115 */
+			renesas,sample-clock-div = < 0x40 >;          /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:116 */
+			#port-irq-cells = < 0x0 >;                    /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:117 */
+			status = "disabled";                          /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:118 */
+		};
+
+		/* node '/soc/trng' defined in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:121 */
+		trng: trng {
+			compatible = "renesas,ra-sce5-rng"; /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:122 */
+			status = "okay";                    /* in ../../../local/work/zephyrproject/zephyr/boards/arduino/uno_r4/arduino_uno_r4.dts:70 */
+		};
+
+		/* node '/soc/pwm6@40078600' defined in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:126 */
+		pwm6: pwm6@40078600 {
+			compatible = "renesas,ra-pwm"; /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:127 */
+			divider = < 0x0 >;             /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:128 */
+			channel = < 0x6 >;             /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:129 */
+			clocks = < &pclkd 0x3 0x6 >;   /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:130 */
+			reg = < 0x40078600 0x100 >;    /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:131 */
+			#pwm-cells = < 0x3 >;          /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:132 */
+			status = "disabled";           /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:133 */
+		};
+
+		/* node '/soc/pwm7@40078700' defined in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:136 */
+		pwm7: pwm7@40078700 {
+			compatible = "renesas,ra-pwm"; /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:137 */
+			divider = < 0x0 >;             /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:138 */
+			channel = < 0x7 >;             /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:139 */
+			clocks = < &pclkd 0x3 0x6 >;   /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:140 */
+			reg = < 0x40078700 0x100 >;    /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:141 */
+			#pwm-cells = < 0x3 >;          /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:142 */
+			pinctrl-0 = < &pwm7_default >; /* in ../../../local/work/zephyrproject/zephyr/boards/arduino/uno_r4/arduino_uno_r4.dts:74 */
+			pinctrl-names = "default";     /* in ../../../local/work/zephyrproject/zephyr/boards/arduino/uno_r4/arduino_uno_r4.dts:75 */
+			interrupts = < 0x8 0x1 >,
+			             < 0x9 0x1 >;      /* in ../../../local/work/zephyrproject/zephyr/boards/arduino/uno_r4/arduino_uno_r4.dts:76 */
+			interrupt-names = "gtioca",
+			                  "overflow";  /* in ../../../local/work/zephyrproject/zephyr/boards/arduino/uno_r4/arduino_uno_r4.dts:77 */
+			status = "okay";               /* in ../../../local/work/zephyrproject/zephyr/boards/arduino/uno_r4/arduino_uno_r4.dts:78 */
+			phandle = < 0x25 >;            /* in ../../../local/work/zephyrproject/zephyr/boards/arduino/uno_r4/arduino_uno_r4_minima.overlay:82 */
+		};
+
+		/* node '/soc/code-flash-ctrl' defined in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ab3cfm.dtsi:17 */
+		code_flash_ctrl: code-flash-ctrl {
+			compatible = "renesas,ra-flash-lp-controller"; /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ab3cfm.dtsi:18 */
+			command-interface = < &fcb >;                  /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ab3cfm.dtsi:19 */
+			ranges;                                        /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ab3cfm.dtsi:20 */
+			programming-enable;                            /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ab3cfm.dtsi:21 */
+			#address-cells = < 0x1 >;                      /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ab3cfm.dtsi:22 */
+			#size-cells = < 0x1 >;                         /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ab3cfm.dtsi:23 */
+
+			/* node '/soc/code-flash-ctrl/code-flash@0' defined in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ab3cfm.dtsi:25 */
+			code_flash: code-flash@0 {
+				compatible = "soc-nv-flash";  /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ab3cfm.dtsi:26 */
+				reg = < 0x0 0x40000 >;        /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ab3cfm.dtsi:27 */
+				ranges = < 0x0 0x0 0x40000 >; /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ab3cfm.dtsi:28 */
+				write-block-size = < 0x8 >;   /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ab3cfm.dtsi:29 */
+				erase-block-size = < 0x800 >; /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ab3cfm.dtsi:30 */
+				#address-cells = < 0x1 >;     /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ab3cfm.dtsi:31 */
+				#size-cells = < 0x1 >;        /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ab3cfm.dtsi:32 */
+
+				/* node '/soc/code-flash-ctrl/code-flash@0/partitions' defined in ../../../local/work/zephyrproject/zephyr/boards/arduino/uno_r4/arduino_uno_r4.dts:93 */
+				partitions {
+					ranges;                   /* in ../../../local/work/zephyrproject/zephyr/boards/arduino/uno_r4/arduino_uno_r4.dts:94 */
+					#address-cells = < 0x1 >; /* in ../../../local/work/zephyrproject/zephyr/boards/arduino/uno_r4/arduino_uno_r4.dts:95 */
+					#size-cells = < 0x1 >;    /* in ../../../local/work/zephyrproject/zephyr/boards/arduino/uno_r4/arduino_uno_r4.dts:96 */
+
+					/* node '/soc/code-flash-ctrl/code-flash@0/partitions/partition@0' defined in ../../../local/work/zephyrproject/zephyr/boards/arduino/uno_r4/arduino_uno_r4.dts:98 */
+					boot_partition: partition@0 {
+						compatible = "zephyr,mapped-partition"; /* in ../../../local/work/zephyrproject/zephyr/boards/arduino/uno_r4/arduino_uno_r4.dts:99 */
+						label = "bootloader";                   /* in ../../../local/work/zephyrproject/zephyr/boards/arduino/uno_r4/arduino_uno_r4.dts:100 */
+						reg = < 0x0 0x4000 >;                   /* in ../../../local/work/zephyrproject/zephyr/boards/arduino/uno_r4/arduino_uno_r4.dts:101 */
+						read-only;                              /* in ../../../local/work/zephyrproject/zephyr/boards/arduino/uno_r4/arduino_uno_r4.dts:102 */
+					};
+
+					/* node '/soc/code-flash-ctrl/code-flash@0/partitions/partition@4000' defined in ../../../local/work/zephyrproject/zephyr/boards/arduino/uno_r4/arduino_uno_r4.dts:105 */
+					code_partition: partition@4000 {
+						compatible = "zephyr,mapped-partition"; /* in ../../../local/work/zephyrproject/zephyr/boards/arduino/uno_r4/arduino_uno_r4.dts:106 */
+						label = "code";                         /* in ../../../local/work/zephyrproject/zephyr/boards/arduino/uno_r4/arduino_uno_r4.dts:107 */
+						reg = < 0x4000 0x3c000 >;               /* in ../../../local/work/zephyrproject/zephyr/boards/arduino/uno_r4/arduino_uno_r4.dts:108 */
+						read-only;                              /* in ../../../local/work/zephyrproject/zephyr/boards/arduino/uno_r4/arduino_uno_r4.dts:109 */
+					};
+				};
+			};
+		};
+
+		/* node '/soc/data-flash-ctrl' defined in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ab3cfm.dtsi:36 */
+		data_flash_ctrl: data-flash-ctrl {
+			compatible = "renesas,ra-flash-lp-controller"; /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ab3cfm.dtsi:37 */
+			command-interface = < &fcb >;                  /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ab3cfm.dtsi:38 */
+			ranges;                                        /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ab3cfm.dtsi:39 */
+			programming-enable;                            /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ab3cfm.dtsi:40 */
+			#address-cells = < 0x1 >;                      /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ab3cfm.dtsi:41 */
+			#size-cells = < 0x1 >;                         /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ab3cfm.dtsi:42 */
+
+			/* node '/soc/data-flash-ctrl/data-flash@40100000' defined in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ab3cfm.dtsi:44 */
+			data_flash: data-flash@40100000 {
+				compatible = "soc-nv-flash";        /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ab3cfm.dtsi:45 */
+				reg = < 0x40100000 0x2000 >;        /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ab3cfm.dtsi:46 */
+				ranges = < 0x0 0x40100000 0x2000 >; /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ab3cfm.dtsi:47 */
+				write-block-size = < 0x1 >;         /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ab3cfm.dtsi:48 */
+				erase-block-size = < 0x400 >;       /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ab3cfm.dtsi:49 */
+				#address-cells = < 0x1 >;           /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ab3cfm.dtsi:50 */
+				#size-cells = < 0x1 >;              /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ab3cfm.dtsi:51 */
+			};
+		};
+	};
+
+	/* node '/cpus' defined in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:15 */
+	cpus {
+		#address-cells = < 0x1 >; /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:16 */
+		#size-cells = < 0x0 >;    /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:17 */
+
+		/* node '/cpus/cpu@0' defined in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:19 */
+		cpu@0 {
+			device_type = "cpu";          /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:20 */
+			compatible = "arm,cortex-m4"; /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:21 */
+			reg = < 0x0 >;                /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:22 */
+			#address-cells = < 0x1 >;     /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:23 */
+			#size-cells = < 0x1 >;        /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:24 */
+
+			/* node '/cpus/cpu@0/mpu@e000ed90' defined in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:26 */
+			mpu: mpu@e000ed90 {
+				compatible = "arm,armv7m-mpu"; /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:27 */
+				reg = < 0xe000ed90 0x40 >;     /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:28 */
+			};
+		};
+	};
+
+	/* node '/usbfs-phy' defined in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:545 */
+	usbfs_phy: usbfs-phy {
+		compatible = "usb-nop-xceiv"; /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:546 */
+		#phy-cells = < 0x0 >;         /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:547 */
+		phandle = < 0x14 >;           /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:337 */
+	};
+
+	/* node '/clocks' defined in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:147 */
+	clocks: clocks {
+		#address-cells = < 0x1 >; /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:148 */
+		#size-cells = < 0x1 >;    /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:149 */
+
+		/* node '/clocks/clock-main-osc' defined in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:151 */
+		xtal: clock-main-osc {
+			compatible = "renesas,ra-cgc-external-clock"; /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:152 */
+			clock-frequency = < 0xb71b00 >;               /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:153 */
+			#clock-cells = < 0x0 >;                       /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:154 */
+			status = "disabled";                          /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:155 */
+			phandle = < 0x1a >;                           /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:187 */
+		};
+
+		/* node '/clocks/clock-hoco' defined in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:158 */
+		hoco: clock-hoco {
+			compatible = "fixed-clock";      /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:159 */
+			#clock-cells = < 0x0 >;          /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:161 */
+			status = "okay";                 /* in ../../../local/work/zephyrproject/zephyr/boards/arduino/uno_r4/arduino_uno_r4.dts:115 */
+			clock-frequency = < 0x2dc6c00 >; /* in ../../../local/work/zephyrproject/zephyr/boards/arduino/uno_r4/arduino_uno_r4.dts:116 */
+			phandle = < 0x1b >;              /* in ../../../local/work/zephyrproject/zephyr/boards/arduino/uno_r4/arduino_uno_r4.dts:120 */
+		};
+
+		/* node '/clocks/clock-moco' defined in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:164 */
+		moco: clock-moco {
+			compatible = "fixed-clock";     /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:165 */
+			clock-frequency = < 0x7a1200 >; /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:166 */
+			#clock-cells = < 0x0 >;         /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:167 */
+		};
+
+		/* node '/clocks/clock-loco' defined in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:170 */
+		loco: clock-loco {
+			compatible = "fixed-clock";   /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:171 */
+			clock-frequency = < 0x8000 >; /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:172 */
+			#clock-cells = < 0x0 >;       /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:173 */
+		};
+
+		/* node '/clocks/clock-subclk' defined in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:176 */
+		subclk: clock-subclk {
+			compatible = "renesas,ra-cgc-subclk"; /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:177 */
+			clock-frequency = < 0x8000 >;         /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:178 */
+			#clock-cells = < 0x0 >;               /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:179 */
+			status = "disabled";                  /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:180 */
+		};
+
+		/* node '/clocks/pll' defined in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:183 */
+		pll: pll {
+			compatible = "renesas,ra-cgc-pll"; /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:184 */
+			#clock-cells = < 0x0 >;            /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:185 */
+			clocks = < &xtal >;                /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:187 */
+			div = < 0x2 >;                     /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:188 */
+			mul = < 0x8 0x0 >;                 /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:189 */
+			status = "disabled";               /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:190 */
+		};
+
+		/* node '/clocks/pclkblock@40047000' defined in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:193 */
+		pclkblock: pclkblock@40047000 {
+			compatible = "renesas,ra-cgc-pclk-block"; /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:194 */
+			reg = < 0x40047000 0x4 >,
+			      < 0x40047004 0x4 >,
+			      < 0x40047008 0x4 >;                 /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:195 */
+			reg-names = "MSTPB",
+			            "MSTPC",
+			            "MSTPD";                      /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:198 */
+			#clock-cells = < 0x0 >;                   /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:199 */
+			status = "okay";                          /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:201 */
+			clocks = < &hoco >;                       /* in ../../../local/work/zephyrproject/zephyr/boards/arduino/uno_r4/arduino_uno_r4.dts:120 */
+
+			/* node '/clocks/pclkblock@40047000/iclk' defined in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:203 */
+			iclk: iclk {
+				compatible = "renesas,ra-cgc-pclk"; /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:204 */
+				clock-frequency = < 0x2dc6c00 >;    /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:205 */
+				#clock-cells = < 0x2 >;             /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:207 */
+				status = "okay";                    /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:208 */
+				div = < 0x1 >;                      /* in ../../../local/work/zephyrproject/zephyr/boards/arduino/uno_r4/arduino_uno_r4.dts:124 */
+				phandle = < 0xf >;                  /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:125 */
+			};
+
+			/* node '/clocks/pclkblock@40047000/pclka' defined in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:211 */
+			pclka: pclka {
+				compatible = "renesas,ra-cgc-pclk"; /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:212 */
+				#clock-cells = < 0x2 >;             /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:214 */
+				status = "okay";                    /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:215 */
+				div = < 0x1 >;                      /* in ../../../local/work/zephyrproject/zephyr/boards/arduino/uno_r4/arduino_uno_r4.dts:128 */
+				phandle = < 0x10 >;                 /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:142 */
+			};
+
+			/* node '/clocks/pclkblock@40047000/pclkb' defined in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:218 */
+			pclkb: pclkb {
+				compatible = "renesas,ra-cgc-pclk"; /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:219 */
+				#clock-cells = < 0x2 >;             /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:221 */
+				status = "okay";                    /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:222 */
+				div = < 0x2 >;                      /* in ../../../local/work/zephyrproject/zephyr/boards/arduino/uno_r4/arduino_uno_r4.dts:132 */
+				phandle = < 0x2 >;                  /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:38 */
+			};
+
+			/* node '/clocks/pclkblock@40047000/pclkc' defined in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:225 */
+			pclkc: pclkc {
+				compatible = "renesas,ra-cgc-pclk"; /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:226 */
+				#clock-cells = < 0x2 >;             /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:228 */
+				status = "okay";                    /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:229 */
+				div = < 0x1 >;                      /* in ../../../local/work/zephyrproject/zephyr/boards/arduino/uno_r4/arduino_uno_r4.dts:136 */
+			};
+
+			/* node '/clocks/pclkblock@40047000/pclkd' defined in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:232 */
+			pclkd: pclkd {
+				compatible = "renesas,ra-cgc-pclk"; /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:233 */
+				#clock-cells = < 0x2 >;             /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:235 */
+				status = "okay";                    /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:236 */
+				div = < 0x1 >;                      /* in ../../../local/work/zephyrproject/zephyr/boards/arduino/uno_r4/arduino_uno_r4.dts:140 */
+				phandle = < 0x16 >;                 /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:450 */
+			};
+
+			/* node '/clocks/pclkblock@40047000/fclk' defined in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:239 */
+			fclk: fclk {
+				compatible = "renesas,ra-cgc-pclk"; /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:240 */
+				#clock-cells = < 0x2 >;             /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:242 */
+				status = "okay";                    /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:243 */
+				div = < 0x2 >;                      /* in ../../../local/work/zephyrproject/zephyr/boards/arduino/uno_r4/arduino_uno_r4.dts:144 */
+			};
+
+			/* node '/clocks/pclkblock@40047000/clkout' defined in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:246 */
+			clkout: clkout {
+				compatible = "renesas,ra-cgc-pclk"; /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:247 */
+				#clock-cells = < 0x2 >;             /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:248 */
+				status = "disabled";                /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:249 */
+			};
+
+			/* node '/clocks/pclkblock@40047000/uclk' defined in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:252 */
+			uclk: uclk {
+				compatible = "renesas,ra-cgc-pclk"; /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:253 */
+				#clock-cells = < 0x2 >;             /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:254 */
+				status = "disabled";                /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/r7fa4m1ax.dtsi:255 */
+				phandle = < 0x15 >;                 /* in ../../../local/work/zephyrproject/zephyr/dts/arm/renesas/ra/ra4/ra4-cm4-common.dtsi:338 */
+			};
+		};
+	};
+
+	/* node '/leds' defined in ../../../local/work/zephyrproject/zephyr/boards/arduino/uno_r4/arduino_uno_r4_minima.overlay:16 */
+	leds {
+		compatible = "gpio-leds"; /* in ../../../local/work/zephyrproject/zephyr/boards/arduino/uno_r4/arduino_uno_r4_minima.overlay:17 */
+
+		/* node '/leds/led' defined in ../../../local/work/zephyrproject/zephyr/boards/arduino/uno_r4/arduino_uno_r4_minima.overlay:19 */
+		led: led {
+			gpios = < &arduino_header 0x13 0x0 >; /* in ../../../local/work/zephyrproject/zephyr/boards/arduino/uno_r4/arduino_uno_r4_minima.overlay:20 */
+		};
+	};
+
+	/* node '/pwm_leds' defined in ../../../local/work/zephyrproject/zephyr/boards/arduino/uno_r4/arduino_uno_r4_minima.overlay:24 */
+	pwm_leds {
+		compatible = "pwm-leds"; /* in ../../../local/work/zephyrproject/zephyr/boards/arduino/uno_r4/arduino_uno_r4_minima.overlay:25 */
+		status = "disabled";     /* in ../../../local/work/zephyrproject/zephyr/boards/arduino/uno_r4/arduino_uno_r4_minima.overlay:26 */
+
+		/* node '/pwm_leds/pwm_led' defined in ../../../local/work/zephyrproject/zephyr/boards/arduino/uno_r4/arduino_uno_r4_minima.overlay:28 */
+		pwm_led: pwm_led {
+			pwms = < &arduino_pwm 0x13 0xf4240 0x0 >; /* in ../../../local/work/zephyrproject/zephyr/boards/arduino/uno_r4/arduino_uno_r4_minima.overlay:29 */
+			label = "PWM_LED";                        /* in ../../../local/work/zephyrproject/zephyr/boards/arduino/uno_r4/arduino_uno_r4_minima.overlay:30 */
+		};
+	};
+
+	/* node '/connector' defined in ../../../local/work/zephyrproject/zephyr/boards/arduino/uno_r4/arduino_uno_r4_minima.overlay:39 */
+	arduino_header: connector {
+		compatible = "arduino-header-r3";          /* in ../../../local/work/zephyrproject/zephyr/boards/arduino/uno_r4/arduino_uno_r4_minima.overlay:40 */
+		#gpio-cells = < 0x2 >;                     /* in ../../../local/work/zephyrproject/zephyr/boards/arduino/uno_r4/arduino_uno_r4_minima.overlay:41 */
+		gpio-map-mask = < 0xffffffff 0xffffffc0 >; /* in ../../../local/work/zephyrproject/zephyr/boards/arduino/uno_r4/arduino_uno_r4_minima.overlay:42 */
+		gpio-map-pass-thru = < 0x0 0x3f >;         /* in ../../../local/work/zephyrproject/zephyr/boards/arduino/uno_r4/arduino_uno_r4_minima.overlay:43 */
+		gpio-map = < 0x0 0x0 &ioport0 0xe 0x0 >,
+		           < 0x1 0x0 &ioport0 0x0 0x0 >,
+		           < 0x2 0x0 &ioport0 0x1 0x0 >,
+		           < 0x3 0x0 &ioport0 0x2 0x0 >,
+		           < 0x4 0x0 &ioport1 0x1 0x0 >,
+		           < 0x5 0x0 &ioport1 0x0 0x0 >,
+		           < 0x6 0x0 &ioport3 0x1 0x0 >,
+		           < 0x7 0x0 &ioport3 0x2 0x0 >,
+		           < 0x8 0x0 &ioport1 0x5 0x0 >,
+		           < 0x9 0x0 &ioport1 0x4 0x0 >,
+		           < 0xa 0x0 &ioport1 0x3 0x0 >,
+		           < 0xb 0x0 &ioport1 0x2 0x0 >,
+		           < 0xc 0x0 &ioport1 0x6 0x0 >,
+		           < 0xd 0x0 &ioport1 0x7 0x0 >,
+		           < 0xe 0x0 &ioport3 0x4 0x0 >,
+		           < 0xf 0x0 &ioport3 0x3 0x0 >,
+		           < 0x10 0x0 &ioport1 0xc 0x0 >,
+		           < 0x11 0x0 &ioport1 0x9 0x0 >,
+		           < 0x12 0x0 &ioport1 0xa 0x0 >,
+		           < 0x13 0x0 &ioport1 0xb 0x0 >,
+		           < 0x14 0x0 &ioport1 0x1 0x0 >,
+		           < 0x15 0x0 &ioport1 0x0 0x0 >;  /* in ../../../local/work/zephyrproject/zephyr/boards/arduino/uno_r4/arduino_uno_r4_minima.overlay:44 */
+		phandle = < 0x1c >;                        /* in ../../../local/work/zephyrproject/zephyr/boards/arduino/uno_r4/arduino_uno_r4_minima.overlay:20 */
+	};
+
+	/* node '/analog-connector' defined in ../../../local/work/zephyrproject/zephyr/boards/arduino/uno_r4/arduino_uno_r4_minima.overlay:68 */
+	arduino_adc: analog-connector {
+		compatible = "arduino,uno-adc";      /* in ../../../local/work/zephyrproject/zephyr/boards/arduino/uno_r4/arduino_uno_r4_minima.overlay:69 */
+		#io-channel-cells = < 0x1 >;         /* in ../../../local/work/zephyrproject/zephyr/boards/arduino/uno_r4/arduino_uno_r4_minima.overlay:70 */
+		io-channel-map = < 0x0 &adc0 0x9 >,
+		                 < 0x1 &adc0 0x0 >,
+		                 < 0x2 &adc0 0x1 >,
+		                 < 0x3 &adc0 0x2 >,
+		                 < 0x4 &adc0 0x15 >,
+		                 < 0x5 &adc0 0x16 >; /* in ../../../local/work/zephyrproject/zephyr/boards/arduino/uno_r4/arduino_uno_r4_minima.overlay:71 */
+	};
+
+	/* node '/connector-pwm' defined in ../../../local/work/zephyrproject/zephyr/boards/arduino/uno_r4/arduino_uno_r4_minima.overlay:79 */
+	arduino_pwm: connector-pwm {
+		compatible = "arduino-header-pwm";                 /* in ../../../local/work/zephyrproject/zephyr/boards/arduino/uno_r4/arduino_uno_r4_minima.overlay:80 */
+		#pwm-cells = < 0x3 >;                              /* in ../../../local/work/zephyrproject/zephyr/boards/arduino/uno_r4/arduino_uno_r4_minima.overlay:81 */
+		pwm-map = < 0x8 0x0 0x0 &pwm1 0x0 0x0 0x0 >,
+		          < 0x9 0x0 0x0 &pwm1 0x1 0x0 0x0 >,
+		          < 0xa 0x0 0x0 &pwm2 0x0 0x0 0x0 >,
+		          < 0xb 0x0 0x0 &pwm2 0x1 0x0 0x0 >,
+		          < 0xc 0x0 0x0 &pwm0 0x1 0x0 0x0 >,
+		          < 0xd 0x0 0x0 &pwm0 0x0 0x0 0x0 >,
+		          < 0xe 0x0 0x0 &pwm7 0x0 0x0 0x0 >,
+		          < 0xf 0x0 0x0 &pwm7 0x1 0x0 0x0 >,
+		          < 0x10 0x0 0x0 &pwm3 0x1 0x0 0x0 >,
+		          < 0x13 0x0 0x0 &pwm3 0x0 0x0 0x0 >;      /* in ../../../local/work/zephyrproject/zephyr/boards/arduino/uno_r4/arduino_uno_r4_minima.overlay:82 */
+		pwm-map-mask = < 0xffffffff 0x0 0x0 >;             /* in ../../../local/work/zephyrproject/zephyr/boards/arduino/uno_r4/arduino_uno_r4_minima.overlay:92 */
+		pwm-map-pass-thru = < 0x0 0xffffffff 0xffffffff >; /* in ../../../local/work/zephyrproject/zephyr/boards/arduino/uno_r4/arduino_uno_r4_minima.overlay:93 */
+		phandle = < 0x1d >;                                /* in ../../../local/work/zephyrproject/zephyr/boards/arduino/uno_r4/arduino_uno_r4_minima.overlay:29 */
+	};
+};
