@@ -1,0 +1,6 @@
+board:
+  name: stm32c092_custom
+  full_name: Custom STM32C092 Board
+  vendor: uri
+  socs:
+    - name: stm32c092xx
